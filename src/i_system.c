@@ -110,7 +110,7 @@ void I_Update (void)
 
 void I_Init (void)
 {
-	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_JOYSTICK|SDL_INIT_AUDIO)<0) {
+	if (SDL_Init(SDL_INIT_VIDEO|SDL_INIT_JOYSTICK)<0) {
 		fprintf(stderr, "Can not initialize SDL: %s\n", SDL_GetError());
 		exit(1);
 	}
