@@ -710,7 +710,8 @@ void R_DrawSpan (void)
 "	movel	%5,d0\n"
 "	moveb	d1,%4@+\n"
 
-"	dbra	%0,R_DrawSpan_loop"
+"	subqw	#1,%0\n"
+"	bpls	R_DrawSpan_loop"
 	 	: /* no return value */
 	 	: /* input */
 	 		"d"(count), "a"(ds_source), "d"(uvstep), "a"(ds_colormap),
@@ -856,7 +857,8 @@ void R_DrawSpanLow (void)
 "	lsrw	d2,d0\n"
 "	moveb	d1,%4@+\n"
 
-"	dbra	%0,R_DrawSpanLow_loop"
+"	subqw	#1,%0\n"
+"	bpls	R_DrawSpanLow_loop"
 	 	: /* no return value */
 	 	: /* input */
 	 		"d"(count), "a"(ds_source), "d"(uvstep), "a"(ds_colormap),
