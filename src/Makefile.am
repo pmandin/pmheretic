@@ -4,7 +4,7 @@ AM_CFLAGS = -Wall
 
 bin_PROGRAMS = heretic
 
-header_files = am_data.h am_map.h ct_chat.h doomdata.h doomdef.h drcoord.h \
+header_files = am_data.h am_map.h ct_chat.h doomdata.h doomdef.h \
 	dstrings.h i_header.h info.h i_audio.h p_local.h p_spec.h r_local.h \
 	sounds.h soundst.h m_fixed.h i_music.h i_video.h i_sound.h i_net.h \
 	i_system.h i_qmus2mid.h m_swap.h i_rgb2yuv.h
