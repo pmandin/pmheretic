@@ -38,6 +38,7 @@ heretic1.wad	Heretic, shareware
 	'-iwad /path/to/filename.wad' if game data file is not in current
 	  directory.
 	'-overlay' use SDL YUV Overlay if available to scale screen.
+	'-singlebuf' to disable double buffered video
 
 	Use Alt+Enter to toggle between fullscreen and windowed mode.
 	Use Alt+G to toggle mouse grabbing.
