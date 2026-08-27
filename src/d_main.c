@@ -33,6 +33,7 @@ skill_t startskill;
 int startepisode;
 int startmap;
 boolean autostart;
+extern int mouselook;
 extern boolean automapactive;
 
 boolean advancedemo;
@@ -555,6 +556,11 @@ void D_DoomMain(void)
     if (p) {
 		sysvideo.resize = true;
 	}
+	p=M_CheckParm ("-mouselook");
+	if (p) {
+		mouselook = 1;
+	}
+
 	p=M_CheckParm ("-flat");
     if (p) {
 		sysvideo.textured_spans = false;
@@ -562,6 +568,11 @@ void D_DoomMain(void)
 	p=M_CheckParm ("-overlay");
     if (p) {
 		sysvideo.overlay = sysvideo.resize = true;
+	}
+
+	p=M_CheckParm ("-singlebuf");
+    if (p) {
+		sysvideo.doublebuf = false;
 	}
 
 	p=M_CheckParm ("-network");

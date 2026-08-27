@@ -45,7 +45,12 @@ static SDL_Surface *sdl_screen, *shadow=NULL;
 static SDL_Color colors[256];
 static SDL_Rect update_area;
 static Uint32 scr_flags;
-static int fps=0, last_fps=0, frame_tick=0;
+/* "fps" collides with the gas register alias for %fpsr when the m68k
+   assembler runs with --register-prefix-optional (needed to assemble
+   this port's bare-register asm under MiNT ELF binutils). Keep the C
+   name, override only the emitted symbol name. */
+static int fps __asm__("fps_counter") = 0;
+static int last_fps=0, frame_tick=0;
 static int new_width=0, new_height=0;
 
 static SDL_Overlay *overlay;
@@ -61,7 +66,7 @@ static int joyx=0,joyy=0,joyb=0;
 sysvideo_t sysvideo=
 {
 	SCREENWIDTH, SCREENHEIGHT, 8, SCREENWIDTH,
-	false, false, true, false,
+	false, false, true, false, true
 };
 
 /*--- Local functions ---*/
@@ -365,7 +370,7 @@ void I_FinishUpdate (void)
 			SDL_BlitSurface(shadow, NULL, sdl_screen, &update_area);
 		}
 		SDL_Flip(sdl_screen);
-		
+
 		if (SDL_MUSTLOCK(sdl_screen)) {
 			SDL_LockSurface(sdl_screen);
 		}
@@ -379,7 +384,6 @@ void I_FinishUpdate (void)
 				R_InitBuffer (scaledviewwidth, viewheight);
 			}
 		}
-
 	}
 
 	fps++;
@@ -614,13 +618,14 @@ static void InitSdlMode(int width, int height, int bpp)
 void I_InitGraphics(void)
 {
 	static int firsttime=1;
-	int i;
 
 	if (!firsttime)
 		return;
 	firsttime = 0;
 
-	scr_flags = SDL_HWSURFACE|SDL_HWPALETTE|SDL_DOUBLEBUF;
+	scr_flags = SDL_HWSURFACE|SDL_HWPALETTE;
+	if (sysvideo.doublebuf)
+		scr_flags |= SDL_DOUBLEBUF;
 	if (sysvideo.fullscreen)
 		scr_flags |= SDL_FULLSCREEN;
 	if (sysvideo.resize)
@@ -635,6 +640,8 @@ void I_InitGraphics(void)
 	/* Joystick stuff */
 	joystick = SDL_JoystickOpen(num_joystick);
 	if (joystick==NULL) {
+		int i;
+
 		fprintf(stderr, "Can not open joystick %d\n", num_joystick);
 		for (i=0; i<SDL_NumJoysticks(); i++) {
 			joystick=SDL_JoystickOpen(i);
